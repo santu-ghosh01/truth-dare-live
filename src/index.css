@@ -1,0 +1,44 @@
+:root {
+  --accent: #cf4b31;
+  --accent-soft: #fbe9e4;
+  --background: #fffaf5;
+  --border: #e7dcd2;
+  --heading: #2c211c;
+  --muted: #75675f;
+  --surface: #ffffff;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--muted);
+  background: var(--background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+a,
+input,
+textarea {
+  transition: opacity 150ms ease, background-color 150ms ease;
+}
+
+a:hover,
+button:hover {
+  opacity: 0.85;
+}
+
+#root {
+  min-height: 100svh;
+  overflow-x: hidden;
+}

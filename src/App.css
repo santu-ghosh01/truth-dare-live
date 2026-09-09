@@ -1,0 +1,924 @@
+.page-content {
+  margin: 0 auto;
+  max-width: 72rem;
+  padding: 4rem 2rem;
+  width: 100%;
+}
+
+.page {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 2rem;
+}
+
+.page h1 {
+  color: var(--heading);
+  margin-top: 0;
+  overflow-wrap: anywhere;
+}
+
+.page p {
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.button {
+  background: var(--accent);
+  border: 0;
+  border-radius: 0.4rem;
+  color: white;
+  cursor: pointer;
+  display: inline-block;
+  font: inherit;
+  min-height: 2.75rem;
+  padding: 0.7rem 1rem;
+  text-decoration: none;
+}
+
+.button.secondary {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.game-form {
+  margin-top: 2rem;
+  max-width: 30rem;
+}
+
+.game-form label {
+  color: var(--heading);
+  display: block;
+  font-family: 'Trebuchet MS', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin: 1.25rem 0 0.45rem;
+}
+
+.game-form label span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.game-form input {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  box-sizing: border-box;
+  color: var(--heading);
+  font: inherit;
+  min-height: 2.875rem;
+  padding: 0.8rem;
+  width: 100%;
+}
+
+.game-form input:focus {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent-soft);
+}
+
+.form-error {
+  color: var(--accent) !important;
+  font-size: 0.9rem;
+  margin-top: 1rem !important;
+}
+
+.invite-section {
+  background: var(--accent-soft);
+  border-radius: 0.75rem;
+  margin-top: 2rem;
+  padding: 1.25rem;
+}
+
+.invite-section h2 {
+  color: var(--heading);
+  font-size: 1.3rem;
+  margin: 0 0 0.5rem;
+}
+
+.invite-section p {
+  font-size: 0.9rem;
+  margin: 0 0 1rem;
+}
+
+.invite-link-row {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.invite-link-row input {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  box-sizing: border-box;
+  color: var(--heading);
+  flex: 1;
+  font: 0.85rem 'Trebuchet MS', sans-serif;
+  min-width: 0;
+  padding: 0.7rem;
+}
+
+.whatsapp-button {
+  background: #278b55;
+  margin-top: 0.75rem;
+}
+
+.player-list,
+.history {
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+}
+
+.player-list h2,
+.history h2,
+.choice-panel h2,
+.question-card h2 {
+  color: var(--heading);
+  font-size: 1.3rem;
+  margin: 0 0 1rem;
+}
+
+.player-row,
+.history-row {
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  padding: 0.8rem 0;
+}
+
+.player-row span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.host-badge {
+  background: var(--accent-soft);
+  border-radius: 1rem;
+  color: var(--accent);
+  font-family: 'Trebuchet MS', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.3rem 0.6rem;
+  text-transform: uppercase;
+}
+
+.turn-banner,
+.choice-panel,
+.question-card {
+  background: var(--accent-soft);
+  border-radius: 0.75rem;
+  margin-top: 2rem;
+  padding: 1.5rem;
+}
+
+.turn-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.turn-banner span,
+.turn-banner small {
+  color: var(--muted);
+  flex-basis: 100%;
+  font-family: 'Trebuchet MS', sans-serif;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.turn-banner strong {
+  color: var(--heading);
+  font-size: 1.5rem;
+}
+
+.turn-banner small {
+  align-self: center;
+  flex-basis: auto;
+  text-transform: none;
+}
+
+.question-card {
+  background: #fff;
+  border: 1px solid var(--border);
+}
+
+.question-card.dare {
+  background: var(--accent);
+  color: #fff5ef;
+}
+
+.question-card.dare h2,
+.question-card.dare .card-label {
+  color: #fff;
+}
+
+.question-card .card-label {
+  color: var(--accent);
+}
+
+.question-card h2 {
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  line-height: 1.1;
+  max-width: 28rem;
+}
+
+.question-status {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0 0 0.75rem;
+}
+
+.question-card.dare .question-status {
+  color: #fff5ef;
+}
+
+.dare-button {
+  background: var(--heading);
+}
+
+.question-form,
+.response-form {
+  margin-top: 1.5rem;
+}
+
+.question-form h2 {
+  color: var(--heading);
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.question-form textarea,
+.response-form textarea {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  box-sizing: border-box;
+  color: var(--heading);
+  display: block;
+  font: inherit;
+  min-height: 7rem;
+  padding: 0.8rem;
+  resize: vertical;
+  width: 100%;
+}
+
+.question-form textarea {
+  margin-top: 1rem;
+}
+
+.question-form textarea:focus,
+.response-form textarea:focus {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent-soft);
+}
+
+.question-form textarea:disabled,
+.response-form textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.response-form label {
+  color: var(--heading);
+  display: block;
+  font-family: 'Trebuchet MS', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+.response-form label span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.response-form .button {
+  margin-top: 0.75rem;
+}
+
+.history-row {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.history-row strong {
+  color: var(--heading);
+}
+
+.history-row span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.history-row small {
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-transform: capitalize;
+}
+
+.game-room-page {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  max-width: 76rem;
+  overflow: hidden;
+  padding: 0;
+  position: relative;
+}
+
+.game-room-page.chat-is-closed {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.game-room-main {
+  min-width: 0;
+  padding: 2rem;
+}
+
+.chat-heading {
+  align-items: flex-end;
+  display: flex;
+  justify-content: space-between;
+}
+
+.chat-heading .eyebrow {
+  margin: 0 0 0.4rem;
+}
+
+.chat-heading h2 {
+  color: var(--heading);
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.chat-heading > span {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.chat-panel {
+  background: #fffdfb;
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  min-height: 42rem;
+  min-width: 0;
+  padding: 1.25rem;
+}
+
+.chat-panel-closed {
+  display: none;
+}
+
+.chat-close-button {
+  align-items: center;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  color: var(--muted);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 1.25rem;
+  height: 2rem;
+  justify-content: center;
+  line-height: 1;
+  width: 2rem;
+}
+
+.chat-close-button:hover,
+.chat-open-button:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  opacity: 1;
+}
+
+.chat-messages {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  flex: 1;
+  max-height: none;
+  min-height: 12rem;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.chat-empty {
+  font-size: 0.9rem;
+  margin: auto !important;
+  padding: 1rem 0;
+  text-align: center;
+}
+
+.chat-message {
+  align-self: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  max-width: 85%;
+  padding: 0.65rem 0.8rem;
+}
+
+.chat-message-meta {
+  align-items: center;
+  display: flex;
+  gap: 0.6rem;
+}
+
+.chat-message-meta strong {
+  color: var(--heading);
+  font-family: 'Trebuchet MS', sans-serif;
+  font-size: 0.78rem;
+}
+
+.chat-message-meta time {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.chat-message p {
+  color: var(--heading);
+  font-size: 0.95rem;
+  margin: 0.25rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.chat-form {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.chat-panel .chat-form {
+  flex-shrink: 0;
+}
+
+.chat-open-button {
+  align-items: center;
+  background: var(--heading);
+  border: 0;
+  border-radius: 2rem;
+  bottom: 1.25rem;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  font-family: 'Trebuchet MS', sans-serif;
+  gap: 0.45rem;
+  padding: 0.75rem 1rem;
+  position: absolute;
+  right: 1.25rem;
+}
+
+.chat-open-button span:first-child {
+  font-size: 1.2rem;
+}
+
+.chat-backdrop {
+  display: none;
+}
+
+.chat-form input {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  box-sizing: border-box;
+  color: var(--heading);
+  flex: 1;
+  font: inherit;
+  min-width: 0;
+  padding: 0.7rem 0.8rem;
+}
+
+.chat-form input:focus {
+  border-color: var(--accent);
+  outline: 2px solid var(--accent-soft);
+}
+
+.home-page {
+  align-items: center;
+  display: grid;
+  gap: 3rem;
+  grid-template-columns: minmax(0, 0.95fr) minmax(24rem, 1.05fr);
+  min-height: calc(100svh - 10rem);
+}
+
+.home-copy {
+  animation: rise-in 700ms ease both;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  color: var(--accent) !important;
+  font-family: 'Trebuchet MS', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+}
+
+.home-page h1 {
+  color: var(--heading);
+  font-size: clamp(3.5rem, 7vw, 6.5rem);
+  letter-spacing: -0.07em;
+  line-height: 0.88;
+  margin: 0;
+  max-width: 8ch;
+}
+
+.home-page h1 span {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.home-page h1 em {
+  display: block;
+  font-size: 0.58em;
+  font-style: italic;
+  letter-spacing: -0.04em;
+  margin-left: 0.12em;
+  margin-top: 0.2em;
+}
+
+.home-subtitle {
+  font-size: 1.2rem;
+  line-height: 1.5;
+  margin: 2rem 0 0;
+  max-width: 28rem;
+}
+
+.home-page .actions {
+  margin-top: 2rem;
+}
+
+.home-page .button {
+  font-family: 'Trebuchet MS', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.9rem 1.15rem;
+}
+
+.button-primary {
+  box-shadow: 0 0.75rem 1.5rem rgba(207, 75, 49, 0.2);
+}
+
+.button-primary span {
+  display: inline-block;
+  margin-left: 0.8rem;
+  transition: transform 150ms ease;
+}
+
+.button-primary:hover span {
+  transform: translateX(0.2rem);
+}
+
+.home-note {
+  font-size: 0.82rem;
+  margin-top: 1.25rem;
+  opacity: 0.75;
+}
+
+.game-preview {
+  animation: rise-in 700ms 120ms ease both;
+  min-height: 30rem;
+  position: relative;
+}
+
+.preview-glow {
+  background: radial-gradient(circle, rgba(231, 121, 76, 0.25), rgba(255, 250, 245, 0) 68%);
+  inset: 0;
+  position: absolute;
+}
+
+.game-card {
+  border-radius: 1.25rem;
+  box-shadow: 0 1.5rem 3rem rgba(60, 35, 22, 0.12);
+  display: flex;
+  flex-direction: column;
+  height: 15rem;
+  justify-content: space-between;
+  padding: 1.6rem;
+  position: absolute;
+  width: min(18rem, 56%);
+}
+
+.game-card strong {
+  color: var(--heading);
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  line-height: 1.05;
+  max-width: 8ch;
+}
+
+.truth-card {
+  animation: float-card 6s ease-in-out infinite;
+  background: #fff;
+  left: 9%;
+  top: 8%;
+  transform: rotate(-8deg);
+  z-index: 2;
+}
+
+.dare-card {
+  animation: float-card 6s 1s ease-in-out infinite;
+  background: var(--accent);
+  bottom: 6%;
+  color: #fff5ef;
+  right: 7%;
+  transform: rotate(8deg);
+}
+
+.dare-card strong {
+  color: #fff;
+}
+
+.card-label {
+  font-family: 'Trebuchet MS', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.card-mark {
+  align-self: flex-end;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-family: 'Trebuchet MS', sans-serif;
+  font-size: 0.72rem;
+  padding: 0.55rem;
+}
+
+.live-pill {
+  background: var(--heading);
+  border: 0.4rem solid var(--background);
+  border-radius: 2rem;
+  bottom: 18%;
+  box-shadow: 0 0.75rem 1.5rem rgba(60, 35, 22, 0.15);
+  color: #fff;
+  font-family: 'Trebuchet MS', sans-serif;
+  font-size: 0.72rem;
+  left: 14%;
+  padding: 0.75rem 1rem;
+  position: absolute;
+  transform: rotate(-3deg);
+  z-index: 3;
+}
+
+.live-pill span {
+  background: #89d17d;
+  border-radius: 50%;
+  display: inline-block;
+  height: 0.5rem;
+  margin-right: 0.45rem;
+  width: 0.5rem;
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(1.5rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float-card {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: -0.7rem; }
+}
+
+@media (max-width: 767px) {
+  .page-content {
+    padding: 1rem;
+  }
+
+  .page {
+    border-radius: 0.6rem;
+    padding: 1.25rem;
+  }
+
+  .page h1 {
+    font-size: clamp(2rem, 9vw, 2.8rem);
+    line-height: 1;
+  }
+
+  .page p {
+    line-height: 1.45;
+  }
+
+  .game-form {
+    margin-top: 1.5rem;
+    max-width: none;
+  }
+
+  .game-form .actions {
+    flex-direction: column;
+  }
+
+  .game-form .button {
+    width: 100%;
+  }
+
+  .invite-link-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .invite-link-row .button {
+    width: 100%;
+  }
+
+  .chat-form {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .chat-form .button {
+    width: 100%;
+  }
+
+  .game-room-page {
+    display: grid;
+    grid-template-rows: minmax(0, 68%) minmax(0, 32%);
+    height: calc(100svh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    padding: 0;
+  }
+
+  .game-room-main {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 1.25rem;
+  }
+
+  .game-room-main > h1 {
+    font-size: clamp(2rem, 9vw, 2.6rem);
+  }
+
+  .chat-panel {
+    border-left: 0;
+    border-top: 2px solid var(--border);
+    box-shadow: none;
+    min-height: 0;
+    padding: 1rem;
+    position: relative;
+    width: auto;
+    z-index: auto;
+  }
+
+  .chat-panel-closed {
+    display: flex;
+  }
+
+  .chat-panel .chat-close-button {
+    display: none;
+  }
+
+  .chat-panel .chat-messages {
+    min-height: 0;
+  }
+
+  .chat-panel .chat-form {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .chat-backdrop {
+    display: none;
+  }
+
+  .chat-open-button {
+    display: none;
+  }
+
+  .home-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-height: auto;
+    padding-top: 2rem;
+  }
+
+  .home-copy {
+    width: 100%;
+  }
+
+  .home-page h1 {
+    font-size: clamp(3.5rem, 18vw, 5rem);
+  }
+
+  .game-preview {
+    min-height: 25rem;
+    width: 100%;
+  }
+
+  .game-card {
+    height: 12rem;
+    padding: 1.25rem;
+    width: min(18rem, 66%);
+  }
+
+  .live-pill {
+    bottom: 14%;
+    left: 5%;
+  }
+}
+
+@media (max-width: 380px) {
+  .page-content {
+    padding: 0.75rem;
+  }
+
+  .page {
+    padding: 1rem;
+  }
+
+  .home-page {
+    padding-top: 1rem;
+  }
+
+  .home-page h1 {
+    font-size: 3.25rem;
+  }
+
+  .home-subtitle {
+    font-size: 1.05rem;
+    margin-top: 1.5rem;
+  }
+
+  .home-page .actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .home-page .button {
+    text-align: center;
+    width: 100%;
+  }
+
+  .game-preview {
+    min-height: 22rem;
+  }
+
+  .game-card {
+    height: 10.5rem;
+    padding: 1rem;
+  }
+
+  .game-card strong {
+    font-size: 1.35rem;
+  }
+
+  .live-pill {
+    font-size: 0.65rem;
+    padding: 0.6rem 0.75rem;
+  }
+
+  .turn-banner,
+  .choice-panel,
+  .question-card,
+  .invite-section {
+    padding: 1.1rem;
+  }
+}
+
+@media (max-width: 900px) and (min-width: 768px) {
+  .page-content {
+    padding: 3rem 1.5rem;
+  }
+
+  .home-page {
+    gap: 1.5rem;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    min-height: calc(100svh - 6rem);
+  }
+
+  .home-page h1 {
+    font-size: clamp(3.25rem, 7vw, 5rem);
+  }
+
+  .game-preview {
+    min-height: 26rem;
+  }
+
+  .game-card {
+    width: min(16rem, 68%);
+  }
+
+  .game-room-page {
+    grid-template-columns: minmax(0, 1fr) 19rem;
+  }
+
+  .game-room-main {
+    padding: 1.5rem;
+  }
+}
