@@ -1,44 +1,109 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { useGame } from '../context/useGame.jsx'
+import { useNavigate } from 'react-router-dom'
+import { supabase } from '../services/supabase'
 
 function CreateGame() {
-  const [playerName, setPlayerName] = useState('')
-  const [roomName, setRoomName] = useState('')
-  const { createRoom } = useGame()
+  const [hostName, setHostName] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
   const navigate = useNavigate()
 
-  function handleSubmit(event) {
-    event.preventDefault()
-    const newRoom = createRoom(playerName, roomName)
-    navigate(`/room/${newRoom.roomId}`)
+  const createRoom = async (e) => {
+    e.preventDefault()
+
+    if (!hostName.trim()) {
+      setError('Please enter your name')
+      return
+    }
+
+    setLoading(true)
+    setError('')
+
+    const roomCode = Math.random()
+      .toString(36)
+      .substring(2, 8)
+      .toUpperCase()
+
+    const { data: room, error: roomError } = await supabase
+      .from('rooms')
+      .insert({
+        room_code: roomCode,
+        host_name: hostName.trim(),
+        status: 'lobby',
+      })
+      .select()
+      .single()
+
+    if (roomError) {
+      console.error(roomError)
+      setError(roomError.message)
+      setLoading(false)
+      return
+    }
+
+    const { data: player, error: playerError } = await supabase
+      .from('players')
+      .insert({
+        room_id: room.id,
+        name: hostName.trim(),
+        is_host: true,
+      })
+      .select()
+      .single()
+
+    if (playerError) {
+      console.error(playerError)
+      setError(playerError.message)
+      setLoading(false)
+      return
+    }
+
+    localStorage.setItem('playerId', player.id)
+    localStorage.setItem('playerName', player.name)
+
+    navigate(`/room/${room.id}`)
   }
 
   return (
-    <section className="page">
-      <h1>Create a game</h1>
-      <p>Set up a room and invite your friends to play.</p>
-      <form className="game-form" onSubmit={handleSubmit}>
-        <label htmlFor="player-name">Your name</label>
-        <input
-          id="player-name"
-          required
-          value={playerName}
-          onChange={(event) => setPlayerName(event.target.value)}
-          placeholder="e.g. Alex"
-        />
-        <label htmlFor="room-name">Room name <span>(optional)</span></label>
-        <input
-          id="room-name"
-          value={roomName}
-          onChange={(event) => setRoomName(event.target.value)}
-          placeholder="e.g. Friday night"
-        />
-        <div className="actions">
-          <button className="button" type="submit">Create room</button>
-          <Link className="button secondary" to="/">Back home</Link>
-        </div>
-      </form>
+    <section className="page create-game-page">
+      <div className="create-game-card">
+        <p className="eyebrow">START A ROOM</p>
+
+        <h1>Create a Game</h1>
+
+        <p className="create-description">
+          Create a room and invite your friends.
+        </p>
+
+        <form className="create-game-form" onSubmit={createRoom}>
+          <input
+            className="game-input"
+            type="text"
+            placeholder="Enter your name"
+            value={hostName}
+            onChange={(e) => setHostName(e.target.value)}
+            maxLength="30"
+          />
+
+          <button
+            className="button create-button"
+            type="submit"
+            disabled={loading}
+          >
+            {loading ? 'Creating...' : 'Create Game →'}
+          </button>
+        </form>
+
+        {error && (
+          <p className="error-message">
+            {error}
+          </p>
+        )}
+
+        <p className="create-note">
+          No sign-up required. Just share the room code.
+        </p>
+      </div>
     </section>
   )
 }
