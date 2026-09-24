@@ -244,6 +244,34 @@
   background: var(--heading);
 }
 
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.selected-choice {
+  box-shadow: 0 0 0 3px rgba(207, 75, 49, 0.2);
+}
+
+.turn-tag {
+  background: var(--accent-soft);
+  border-radius: 1rem;
+  color: var(--accent);
+  font-family: 'Trebuchet MS', sans-serif;
+  font-size: 0.65rem;
+  margin-left: 0.45rem;
+  padding: 0.25rem 0.5rem;
+  text-transform: uppercase;
+}
+
+.question-composer {
+  margin-top: 2rem;
+}
+
+.question-composer > .button {
+  margin-top: 0.75rem;
+}
+
 .question-form,
 .response-form {
   margin-top: 1.5rem;
@@ -430,6 +458,11 @@
   border-radius: 0.6rem;
   max-width: 85%;
   padding: 0.65rem 0.8rem;
+}
+
+.current-player-message {
+  align-self: flex-end;
+  background: var(--accent-soft);
 }
 
 .chat-message-meta {
