@@ -1,13 +1,48 @@
 :root {
-  --accent: #cf4b31;
+  --text-primary: #2c211c;
+  --text-secondary: #75675f;
+  --text-accent: #cf4b31;
+  --text-inverse: #ffffff;
+  --text-inverse-soft: #fff5ef;
+  --accent: var(--text-accent);
   --accent-soft: #fbe9e4;
   --background: #fffaf5;
   --border: #e7dcd2;
-  --heading: #2c211c;
-  --muted: #75675f;
+  --heading: var(--text-primary);
+  --muted: var(--text-secondary);
   --surface: #ffffff;
-  font-family: Georgia, 'Times New Roman', serif;
+  --surface-soft: #fffdfb;
+  --font-family-body: Georgia, 'Times New Roman', serif;
+  --font-family-ui: 'Trebuchet MS', sans-serif;
+  --font-size-2xs: 0.65rem;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.2rem;
+  --font-size-xl: 1.5rem;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.1;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.65;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --radius-control: 0.4rem;
+  --radius-badge: 1rem;
+  --radius-pill: 2rem;
+  --radius-panel: 0.75rem;
+  --radius-card: 1.25rem;
+  --control-height: 2.875rem;
+  font-family: var(--font-family-body);
   color: var(--muted);
+  line-height: var(--line-height-normal);
   background: var(--background);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -23,14 +58,46 @@
 body {
   background: var(--background);
   margin: 0;
-  min-width: 320px;
+  min-width: 0;
 }
 
 button,
 a,
 input,
-textarea {
+textarea,
+select {
   transition: opacity 150ms ease, background-color 150ms ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+input,
+textarea,
+select {
+  color: var(--text-primary);
+}
+
+::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
 a:hover,
@@ -40,5 +107,15 @@ button:hover {
 
 #root {
   min-height: 100svh;
-  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

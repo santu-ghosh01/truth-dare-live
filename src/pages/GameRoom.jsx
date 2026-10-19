@@ -12,16 +12,59 @@ import TurnIndicator from '../components/TurnIndicator.jsx'
 function GameRoom() {
   const { roomId } = useParams()
   const navigate = useNavigate()
-  const { room, currentPlayer, activePlayer, chooseTruthOrDare, generateRandomQuestion, submitQuestion, completeTurn, sendChatMessage, endGame, leaveRoom } = useGame()
+  const { room, currentPlayer, activePlayer, chooseTruthOrDare, generateRandomQuestion, submitQuestion, completeTurn, sendChatMessage, endGame, leaveRoom, loadRoom } = useGame()
   const [questionDraft, setQuestionDraft] = useState('')
   const [responseDraft, setResponseDraft] = useState('')
   const [chatDraft, setChatDraft] = useState('')
   const [chatOpen, setChatOpen] = useState(true)
+  const [roomLoadState, setRoomLoadState] = useState({ loading: true, notFound: false, error: '' })
   const chatEndRef = useRef(null)
+
+  useEffect(() => {
+    let active = true
+
+    async function fetchRoom() {
+      const result = await loadRoom(roomId)
+      if (active) {
+        setRoomLoadState({
+          loading: false,
+          notFound: Boolean(result.notFound),
+          error: result.error?.message || '',
+        })
+      }
+    }
+
+    fetchRoom()
+    return () => { active = false }
+  }, [loadRoom, roomId])
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [room?.chatMessages.length])
+
+  if (roomLoadState.loading) {
+    return <section className="page"><p>Loading room...</p></section>
+  }
+
+  if (roomLoadState.error) {
+    return (
+      <section className="page">
+        <h1>Unable to load room</h1>
+        <p>{roomLoadState.error}</p>
+        <Link className="button secondary" to="/">Back home</Link>
+      </section>
+    )
+  }
+
+  if (roomLoadState.notFound) {
+    return (
+      <section className="page">
+        <h1>Room not found</h1>
+        <p>This room no longer exists.</p>
+        <Link className="button secondary" to="/">Back home</Link>
+      </section>
+    )
+  }
 
   if (!room || room.roomId !== roomId || !room.gameStarted) {
     return (

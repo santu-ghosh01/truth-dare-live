@@ -1,6 +1,7 @@
-import { useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { GameContext } from './GameContextInstance.jsx'
 import { dareQuestions, truthQuestions } from '../data/questions.js'
+import { supabase } from '../services/supabase.js'
 
 function createId(prefix) {
   return `${prefix}-${Math.random().toString(36).slice(2, 8)}`
@@ -28,6 +29,73 @@ export function GameProvider({ children }) {
   const [room, setRoom] = useState(null)
   const [currentPlayerId, setCurrentPlayerId] = useState(null)
   const lastGeneratedQuestions = useRef({ truth: '', dare: '' })
+  const roomChannel = useRef(null)
+
+  useEffect(() => {
+    if (!room?.roomId) return undefined
+
+    const channel = supabase.channel(`truth-dare-room:${room.roomId}`)
+    channel
+      .on('broadcast', { event: 'game-state' }, ({ payload }) => {
+        if (!payload || payload.roomId !== room.roomId) return
+
+        setRoom((currentRoom) => {
+          if (!currentRoom || currentRoom.roomId !== payload.roomId) return currentRoom
+
+          if (payload.type === 'choice') {
+            return {
+              ...currentRoom,
+              currentChoice: payload.choice,
+              currentQuestion: '',
+              questionSubmitted: false,
+              questionAskerId: '',
+              questionAskerName: '',
+            }
+          }
+
+          if (payload.type === 'question') {
+            return {
+              ...currentRoom,
+              currentQuestion: payload.question,
+              questionSubmitted: true,
+              questionAskerId: payload.questionAskerId,
+              questionAskerName: payload.questionAskerName,
+            }
+          }
+
+          if (payload.type === 'turn-complete') {
+            return {
+              ...currentRoom,
+              currentPlayerIndex: payload.currentPlayerIndex,
+              currentChoice: '',
+              currentQuestion: '',
+              questionSubmitted: false,
+              questionAskerId: '',
+              questionAskerName: '',
+            }
+          }
+
+          return currentRoom
+        })
+      })
+      .subscribe()
+    roomChannel.current = channel
+
+    return () => {
+      roomChannel.current = null
+      void supabase.removeChannel(channel)
+    }
+  }, [room?.roomId])
+
+  function broadcastGameState(payload) {
+    if (!roomChannel.current || !room?.roomId) return
+
+    void roomChannel.current.send({
+      type: 'broadcast',
+      event: 'game-state',
+      payload: { ...payload, roomId: room.roomId },
+    })
+  }
 
   function createRoom(playerName, roomName = '') {
     const player = { id: createId('player'), name: playerName.trim(), isHost: true }
@@ -56,6 +124,59 @@ export function GameProvider({ children }) {
     return { room: { ...room, players: [...room.players, player] } }
   }
 
+  const loadRoom = useCallback(async (roomId) => {
+    const { data: roomData, error: roomError } = await supabase
+      .from('rooms')
+      .select('*')
+      .eq('id', roomId)
+      .maybeSingle()
+
+    if (roomError) return { error: roomError }
+    if (!roomData) return { notFound: true }
+
+    const { data: playerRows, error: playersError } = await supabase
+      .from('players')
+      .select('*')
+      .eq('room_id', roomData.id)
+
+    if (playersError) return { error: playersError }
+
+    const players = (playerRows || []).map((player) => ({
+      id: String(player.id),
+      name: player.name,
+      isHost: Boolean(player.is_host),
+    })).sort((firstPlayer, secondPlayer) => Number(secondPlayer.isHost) - Number(firstPlayer.isHost))
+    const storedPlayerId = localStorage.getItem('playerId')
+    const currentPlayer = players.find((player) => player.id === storedPlayerId) || null
+    const host = players.find((player) => player.isHost) || null
+    const hostIndex = Math.max(players.findIndex((player) => player.isHost), 0)
+    const loadedRoom = {
+      ...createEmptyRoom(
+        String(roomData.id),
+        roomData.room_name || `Room ${roomData.room_code || ''}`.trim(),
+        host || { id: '', name: '', isHost: false },
+      ),
+      hostId: host?.id || '',
+      players,
+      currentPlayerIndex: hostIndex,
+      gameStarted: roomData.status === 'playing',
+    }
+
+    setRoom((previousRoom) => {
+      if (!previousRoom || previousRoom.roomId !== loadedRoom.roomId) return loadedRoom
+
+      const previousTurnPlayer = previousRoom.players[previousRoom.currentPlayerIndex]
+      const preservedTurnIndex = players.findIndex((player) => player.id === previousTurnPlayer?.id)
+      return {
+        ...previousRoom,
+        ...loadedRoom,
+        currentPlayerIndex: preservedTurnIndex >= 0 ? preservedTurnIndex : hostIndex,
+      }
+    })
+    setCurrentPlayerId(currentPlayer?.id || null)
+    return { room: loadedRoom }
+  }, [])
+
   function leaveRoom() {
     setRoom((currentRoom) => {
       if (!currentRoom || !currentPlayerId) return currentRoom
@@ -82,10 +203,24 @@ export function GameProvider({ children }) {
     setCurrentPlayerId(null)
   }
 
-  function startGame() {
-    if (!room || room.hostId !== currentPlayerId || room.players.length === 0) return false
+  async function startGame() {
+    if (!room || room.gameStarted || room.hostId !== currentPlayerId || room.players.length < 1) return false
 
-    setRoom((currentRoom) => ({ ...currentRoom, gameStarted: true }))
+    const { error } = await supabase
+      .from('rooms')
+      .update({ status: 'playing' })
+      .eq('id', room.roomId)
+
+    if (error) {
+      console.error(error)
+      return false
+    }
+
+    setRoom((currentRoom) => ({
+      ...currentRoom,
+      gameStarted: true,
+      currentPlayerIndex: Math.max(currentRoom.players.findIndex((player) => player.isHost), 0),
+    }))
     return true
   }
 
@@ -101,6 +236,7 @@ export function GameProvider({ children }) {
       questionAskerId: '',
       questionAskerName: '',
     }))
+    broadcastGameState({ type: 'choice', choice })
     return true
   }
 
@@ -146,6 +282,12 @@ export function GameProvider({ children }) {
         questionAskerName: currentPlayer.name,
       }
     })
+    broadcastGameState({
+      type: 'question',
+      question: question.trim(),
+      questionAskerId: currentPlayer.id,
+      questionAskerName: currentPlayer.name,
+    })
     return submitted
   }
 
@@ -180,6 +322,10 @@ export function GameProvider({ children }) {
       questionAskerName: '',
       gameHistory: [...currentRoom.gameHistory, historyEntry],
     }))
+    broadcastGameState({
+      type: 'turn-complete',
+      currentPlayerIndex: (room.currentPlayerIndex + 1) % room.players.length,
+    })
     return true
   }
 
@@ -220,6 +366,7 @@ export function GameProvider({ children }) {
         activePlayer,
         createRoom,
         joinRoom,
+        loadRoom,
         leaveRoom,
         startGame,
         chooseTruthOrDare,

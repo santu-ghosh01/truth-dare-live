@@ -1,24 +1,57 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { useGame } from '../context/useGame.jsx'
+import { supabase } from '../services/supabase.js'
+import { insertRoomPlayer } from '../services/players.js'
 
 function JoinGame() {
-  const [roomId, setRoomId] = useState('')
+  const [roomCode, setRoomCode] = useState('')
   const [playerName, setPlayerName] = useState('')
   const [error, setError] = useState('')
-  const { joinRoom } = useGame()
+  const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
-    const result = joinRoom(roomId, playerName)
+    setError('')
+    setLoading(true)
 
-    if (result.error) {
-      setError(result.error)
+    const { data: room, error: roomError } = await supabase
+      .from('rooms')
+      .select('*')
+      .eq('room_code', roomCode.trim().toUpperCase())
+      .maybeSingle()
+
+    if (roomError) {
+      console.error(roomError)
+      setError(roomError.message)
+      setLoading(false)
       return
     }
 
-    navigate(`/room/${roomId.trim()}`)
+    if (!room) {
+      setError('No room was found with that room code.')
+      setLoading(false)
+      return
+    }
+
+    const { data: player, error: playerError } = await insertRoomPlayer(
+      room.id,
+      playerName,
+    )
+
+    if (playerError) {
+      console.error(playerError)
+      setError(playerError.message)
+      setLoading(false)
+      return
+    }
+
+    localStorage.setItem('playerId', player.id)
+    localStorage.setItem('playerName', player.name)
+    localStorage.setItem('roomId', room.id)
+    localStorage.setItem('roomCode', room.room_code)
+
+    navigate(`/room/${room.id}`)
   }
 
   return (
@@ -38,13 +71,13 @@ function JoinGame() {
         <input
           id="room-id"
           required
-          value={roomId}
-          onChange={(event) => setRoomId(event.target.value)}
+          value={roomCode}
+          onChange={(event) => setRoomCode(event.target.value)}
           placeholder="Paste a room ID"
         />
         {error && <p className="form-error">{error}</p>}
         <div className="actions">
-          <button className="button" type="submit">Join room</button>
+          <button className="button" type="submit" disabled={loading}>{loading ? 'Joining...' : 'Join room'}</button>
           <Link className="button secondary" to="/">Back home</Link>
         </div>
       </form>
