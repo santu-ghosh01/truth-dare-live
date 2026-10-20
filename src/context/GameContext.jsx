@@ -156,6 +156,7 @@ export function GameProvider({ children }) {
         roomData.room_name || `Room ${roomData.room_code || ''}`.trim(),
         host || { id: '', name: '', isHost: false },
       ),
+      roomCode: roomData.room_code,
       hostId: host?.id || '',
       players,
       currentPlayerIndex: hostIndex,

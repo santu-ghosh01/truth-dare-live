@@ -1,17 +1,26 @@
 import { useState } from 'react'
 
-function InvitePanel({ roomId }) {
-  const [feedback, setFeedback] = useState('Copy Link')
+function InvitePanel({ roomId, roomCode }) {
+  const [linkFeedback, setLinkFeedback] = useState('Copy Link')
+  const [codeFeedback, setCodeFeedback] = useState('Copy Room Code')
   const inviteLink = `${window.location.origin}/room/${roomId}`
 
-  async function copyLink() {
+  async function copyText(value, setFeedback, defaultFeedback) {
     try {
-      await navigator.clipboard.writeText(inviteLink)
+      await navigator.clipboard.writeText(value)
       setFeedback('Copied!')
     } catch {
       setFeedback('Copy failed')
     }
-    window.setTimeout(() => setFeedback('Copy Link'), 2000)
+    window.setTimeout(() => setFeedback(defaultFeedback), 2000)
+  }
+
+  function copyLink() {
+    return copyText(inviteLink, setLinkFeedback, 'Copy Link')
+  }
+
+  function copyRoomCode() {
+    return copyText(roomCode, setCodeFeedback, 'Copy Room Code')
   }
 
   async function shareInvite() {
@@ -26,12 +35,20 @@ function InvitePanel({ roomId }) {
   return (
     <div className="invite-section">
       <h2>Invite Players</h2>
-      <p>Share this link with your friends. They&apos;ll join this room directly.</p>
-      <div className="invite-link-row">
-        <input aria-label="Room invite link" readOnly value={inviteLink} />
-        <button className="button" type="button" onClick={copyLink}>{feedback}</button>
+      <p>Share this code or invite link with your friends. They&apos;ll join this room directly.</p>
+      <div className="room-code-row">
+        <span>Room code</span>
+        <strong>{roomCode}</strong>
+        <button className="button" type="button" onClick={copyRoomCode} aria-live="polite">
+          {codeFeedback}
+        </button>
       </div>
-      <button className="button whatsapp-button" type="button" onClick={shareInvite}>Share invite</button>
+      <div className="invite-actions">
+        <button className="button secondary" type="button" onClick={copyLink} aria-live="polite">
+          {linkFeedback}
+        </button>
+        <button className="button whatsapp-button" type="button" onClick={shareInvite}>Share invite</button>
+      </div>
     </div>
   )
 }

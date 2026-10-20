@@ -59,7 +59,7 @@ function Lobby() {
     return (
       <section className="page">
         <h1>Room not found</h1>
-        <p>Create or join a room in this browser session first.</p>
+        <p>This room may have expired or the invitation link may be invalid.</p>
         <Link className="button secondary" to="/">Back home</Link>
       </section>
     )
@@ -106,9 +106,8 @@ function Lobby() {
     <section className="page">
       <p className="eyebrow">Room lobby</p>
       <h1>{room.roomName}</h1>
-      <p>Room ID: <strong>{room.roomId}</strong></p>
       <GameStatus status={room.gameStarted ? 'playing' : 'lobby'} />
-      <InvitePanel roomId={roomId} />
+      <InvitePanel roomId={roomId} roomCode={room.roomCode} />
       <PlayerList players={room.players} activePlayerId={room.gameStarted ? room.players[room.currentPlayerIndex]?.id : ''} />
       {!currentPlayer && !joined && (
         <form className="game-form" onSubmit={handleJoin}>

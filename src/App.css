@@ -127,14 +127,6 @@ select:focus {
   outline-offset: 2px;
 }
 
-.invite-link-row input {
-  flex: 1;
-  font-size: var(--font-size-sm);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .form-error {
   color: var(--accent) !important;
   font-size: var(--font-size-sm);
@@ -190,14 +182,40 @@ select:focus {
   margin: 0 0 1rem;
 }
 
-.invite-link-row {
+.room-code-row {
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
   display: flex;
-  gap: 0.6rem;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+
+.room-code-row > span {
+  color: var(--muted);
+  font-family: var(--font-family-ui);
+  font-size: var(--font-size-sm);
+}
+
+.room-code-row strong {
+  color: var(--heading);
+  font-family: var(--font-family-ui);
+  font-size: var(--font-size-xl);
+  letter-spacing: 0.08em;
+  margin-right: auto;
+}
+
+.invite-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
 }
 
 .whatsapp-button {
   background: #278b55;
-  margin-top: 0.75rem;
 }
 
 .player-list,
@@ -805,12 +823,22 @@ select:focus {
     width: 100%;
   }
 
-  .invite-link-row {
+  .room-code-row {
     align-items: stretch;
     flex-direction: column;
   }
 
-  .invite-link-row .button {
+  .room-code-row .button,
+  .invite-actions {
+    width: 100%;
+  }
+
+  .invite-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .invite-actions .button {
     width: 100%;
   }
 

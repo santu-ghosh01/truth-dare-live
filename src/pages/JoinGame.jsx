@@ -57,7 +57,7 @@ function JoinGame() {
   return (
     <section className="page">
       <h1>Join a game</h1>
-      <p>Enter the room ID shared by your host.</p>
+      <p>Enter the room code shared by your host.</p>
       <form className="game-form" onSubmit={handleSubmit}>
         <label htmlFor="join-name">Your name</label>
         <input
@@ -67,13 +67,13 @@ function JoinGame() {
           onChange={(event) => setPlayerName(event.target.value)}
           placeholder="e.g. Sam"
         />
-        <label htmlFor="room-id">Room ID</label>
+        <label htmlFor="room-id">Room code</label>
         <input
           id="room-id"
           required
           value={roomCode}
           onChange={(event) => setRoomCode(event.target.value)}
-          placeholder="Paste a room ID"
+          placeholder="Enter a room code"
         />
         {error && <p className="form-error">{error}</p>}
         <div className="actions">
