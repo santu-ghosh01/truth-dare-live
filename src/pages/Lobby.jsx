@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useGame } from '../context/useGame.jsx'
 import HostControls from '../components/HostControls.jsx'
@@ -17,6 +17,7 @@ function Lobby() {
   const [joinError, setJoinError] = useState('')
   const [joining, setJoining] = useState(false)
   const [joined, setJoined] = useState(false)
+  const joiningRef = useRef(false)
 
   useEffect(() => {
     let active = true
@@ -72,8 +73,9 @@ function Lobby() {
 
   async function handleJoin(event) {
     event.preventDefault()
-    if (!room || joining || !playerName.trim()) return
+    if (!room || joiningRef.current || !playerName.trim()) return
 
+    joiningRef.current = true
     setJoinError('')
     setJoining(true)
     const { data: player, error } = await insertRoomPlayer(room.roomId, playerName)
@@ -82,10 +84,12 @@ function Lobby() {
       console.error(error)
       setJoinError(`Unable to join this room: ${error.message}`)
       setJoining(false)
+      joiningRef.current = false
       return
     }
 
     localStorage.setItem('playerId', String(player.id))
+    localStorage.setItem(`truth-dare-player:${room.roomId}`, String(player.id))
     localStorage.setItem('playerName', player.name)
     localStorage.setItem('roomId', room.roomId)
     setJoined(true)

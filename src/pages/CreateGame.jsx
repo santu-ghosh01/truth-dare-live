@@ -59,6 +59,7 @@ function CreateGame() {
     }
 
     localStorage.setItem('playerId', player.id)
+    localStorage.setItem(`truth-dare-player:${room.id}`, player.id)
     localStorage.setItem('playerName', player.name)
     localStorage.setItem('roomId', room.id)
     localStorage.setItem('roomCode', room.room_code)

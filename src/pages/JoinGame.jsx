@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../services/supabase.js'
 import { insertRoomPlayer } from '../services/players.js'
@@ -9,9 +9,12 @@ function JoinGame() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
+  const joiningRef = useRef(false)
 
   async function handleSubmit(event) {
     event.preventDefault()
+    if (joiningRef.current) return
+    joiningRef.current = true
     setError('')
     setLoading(true)
 
@@ -25,12 +28,14 @@ function JoinGame() {
       console.error(roomError)
       setError(roomError.message)
       setLoading(false)
+      joiningRef.current = false
       return
     }
 
     if (!room) {
       setError('No room was found with that room code.')
       setLoading(false)
+      joiningRef.current = false
       return
     }
 
@@ -43,10 +48,12 @@ function JoinGame() {
       console.error(playerError)
       setError(playerError.message)
       setLoading(false)
+      joiningRef.current = false
       return
     }
 
     localStorage.setItem('playerId', player.id)
+    localStorage.setItem(`truth-dare-player:${room.id}`, String(player.id))
     localStorage.setItem('playerName', player.name)
     localStorage.setItem('roomId', room.id)
     localStorage.setItem('roomCode', room.room_code)

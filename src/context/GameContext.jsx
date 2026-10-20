@@ -146,7 +146,21 @@ export function GameProvider({ children }) {
       name: player.name,
       isHost: Boolean(player.is_host),
     })).sort((firstPlayer, secondPlayer) => Number(secondPlayer.isHost) - Number(firstPlayer.isHost))
-    const storedPlayerId = localStorage.getItem('playerId')
+    const storageKey = `truth-dare-player:${roomData.id}`
+    let storedPlayerId = localStorage.getItem(storageKey)
+    if (storedPlayerId && !players.some((player) => player.id === storedPlayerId)) {
+      localStorage.removeItem(storageKey)
+      storedPlayerId = null
+    }
+
+    if (!storedPlayerId) {
+      const legacyPlayerId = localStorage.getItem('playerId')
+      if (players.some((player) => player.id === legacyPlayerId)) {
+        storedPlayerId = legacyPlayerId
+        localStorage.setItem(storageKey, legacyPlayerId)
+      }
+    }
+
     const currentPlayer = players.find((player) => player.id === storedPlayerId) || null
     const host = players.find((player) => player.isHost) || null
     const hostIndex = Math.max(players.findIndex((player) => player.isHost), 0)
